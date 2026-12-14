@@ -6,11 +6,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="LcdDriver.TrofeoVision" Version="5.0.0" />
+    <PackageReference Include="LcdDriver.TrofeoVision" Version="5.1.0" />
     <PackageReference Include="MacDotNet.SystemInfo" Version="3.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Hosting.Systemd" Version="11.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Systemd" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="11.0.1" />
     <PackageReference Include="SkiaSharp" Version="4.159.0" />
     <PackageReference Include="Serilog.AspNetCore" Version="11.0.1" />
     <PackageReference Include="Serilog.Enrichers.Thread" Version="4.0.0" />
