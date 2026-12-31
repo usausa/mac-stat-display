@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
+    <InvariantGlobalization>true</InvariantGlobalization>
     <UserSecretsId>dcfab256-5ea2-4c63-9b81-cd1e656e4bcc</UserSecretsId>
   </PropertyGroup>
 

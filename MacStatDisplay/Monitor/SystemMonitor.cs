@@ -219,9 +219,9 @@ internal sealed class SystemMonitor : ISystemMonitor
 
     // CPU Frequency
 
-    public double CpuFrequencyAllHz => cpuFrequencyAllHz;
-    public double CpuFrequencyEfficiencyHz => cpuFrequencyEfficiencyHz;
-    public double CpuFrequencyPerformanceHz => cpuFrequencyPerformanceHz;
+    public double? CpuFrequencyAllHz => cpuFrequencyAllHz > 0 ? cpuFrequencyAllHz : null;
+    public double? CpuFrequencyEfficiencyHz => cpuFrequencyEfficiencyHz > 0 ? cpuFrequencyEfficiencyHz : null;
+    public double? CpuFrequencyPerformanceHz => cpuFrequencyPerformanceHz > 0 ? cpuFrequencyPerformanceHz : null;
 
     // Uptime
 

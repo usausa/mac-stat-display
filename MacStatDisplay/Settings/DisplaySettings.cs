@@ -19,6 +19,30 @@ internal sealed record DisplaySettings
     public WidgetEntry Header { get; init; } = new() { Type = "TitleBar" };
 
     public List<WidgetEntry> Widgets { get; init; } = [];
+
+    public IEnumerable<(string Name, int Value)> EnumerateInvalidValues()
+    {
+        if (UpdatePeriod < 1)
+        {
+            yield return (nameof(UpdatePeriod), UpdatePeriod);
+        }
+        if (RefreshPeriod is < 0)
+        {
+            yield return (nameof(RefreshPeriod), RefreshPeriod.Value);
+        }
+        if (DeviceRetrySeconds < 1)
+        {
+            yield return (nameof(DeviceRetrySeconds), DeviceRetrySeconds);
+        }
+        if (Grid.Columns < 1)
+        {
+            yield return ($"{nameof(Grid)}:{nameof(Grid.Columns)}", Grid.Columns);
+        }
+        if (Grid.Rows < 1)
+        {
+            yield return ($"{nameof(Grid)}:{nameof(Grid.Rows)}", Grid.Rows);
+        }
+    }
 }
 
 internal sealed record GridSettings

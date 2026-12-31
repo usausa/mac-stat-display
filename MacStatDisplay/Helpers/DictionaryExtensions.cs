@@ -13,4 +13,16 @@ internal static class DictionaryExtensions
 
         return value;
     }
+
+    public static void RemoveWhere<TKey, TValue>(this Dictionary<TKey, TValue> dictionary, Func<TKey, bool> predicate)
+        where TKey : notnull
+    {
+        foreach (var key in dictionary.Keys)
+        {
+            if (predicate(key))
+            {
+                dictionary.Remove(key);
+            }
+        }
+    }
 }

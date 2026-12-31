@@ -4,6 +4,8 @@ A macOS system monitor that displays real-time stats (CPU, memory, GPU, disk, ne
 
 Uses the [Thermalright Trofeo Vision LCD](https://www.thermalright.com/product/trofeo-vision-lcd-white/) as the display device.
 
+Only Apple silicon Macs are supported.
+
 ![Display](Document/image.jpg)
 
 ## ⚙️Installation
@@ -13,6 +15,7 @@ Uses the [Thermalright Trofeo Vision LCD](https://www.thermalright.com/product/t
 Copy the published application to `/opt/stat/`:
 
 ```sh
+dotnet publish MacStatDisplay -c Release -r osx-arm64 --self-contained -o publish
 sudo mkdir -p /opt/stat
 sudo cp -R ./publish/ /opt/stat/
 ```

@@ -46,6 +46,7 @@ internal static class Layout
     public const float BarHeight = 16f;
     public const float BarRadius = 5f;
     public const float BarGaugeMargin = 4f;
+    public const float BarEntryMinHeight = 50f;
 
     // Sparkline
 
@@ -53,6 +54,7 @@ internal static class Layout
 
     public const float SparklineStrokeWidth = 1.5f;
     public const float SparklineEntryNameBaseline = 14f;
+    public const float SparklineEntryMinHeight = 74f;
     public const float SparklineLabelHeight = 18f;
     public const float SparklineValueColumnWidth = 85f;
     public const float SparklineGraphGap = 4f;

@@ -33,19 +33,32 @@ internal sealed class NetworkWidget : IWidget
         var leftX = rect.Left + Layout.PaddingX;
         var rightX = rect.Right - Layout.PaddingX;
 
-        var entryH = contentH / entries.Count;
-        for (var i = 0; i < entries.Count; i++)
+        foreach (var e in entries)
         {
-            var e = entries[i];
-            var displayName = e.DisplayName ?? e.Name;
-            var rxBuffer = rxHistory.GetOrAdd(displayName, () => new RingBuffer(Layout.SparklineCapacity));
-            var txBuffer = txHistory.GetOrAdd(displayName, () => new RingBuffer(Layout.SparklineCapacity));
-            rxBuffer.Push((float)e.RxBytesPerSec);
-            txBuffer.Push((float)e.TxBytesPerSec);
+            rxHistory.GetOrAdd(e.Name, () => new RingBuffer(Layout.SparklineCapacity)).Push((float)e.RxBytesPerSec);
+            txHistory.GetOrAdd(e.Name, () => new RingBuffer(Layout.SparklineCapacity)).Push((float)e.TxBytesPerSec);
+        }
+
+        if (rxHistory.Count > entries.Count)
+        {
+            rxHistory.RemoveWhere(x => entries.All(e => e.Name != x));
+            txHistory.RemoveWhere(x => entries.All(e => e.Name != x));
+        }
+
+        var count = Math.Clamp((int)(contentH / Layout.SparklineEntryMinHeight), 1, entries.Count);
+        DrawHelper.DrawRemainingCount(canvas, rect, entries.Count - count);
+
+        var visibleEntries = count < entries.Count
+            ? [.. entries.OrderByDescending(static x => (x.RxBytes + x.TxBytes) > 0).Take(count)]
+            : entries;
+        var entryH = contentH / count;
+        for (var i = 0; i < count; i++)
+        {
+            var e = visibleEntries[i];
             DrawIfEntry(
-                canvas, displayName, e.RxBytesPerSec, e.TxBytesPerSec,
+                canvas, e.DisplayName ?? e.Name, e.RxBytesPerSec, e.TxBytesPerSec,
                 leftX, rightX, contentTop + (i * entryH), entryH,
-                rxBuffer, txBuffer);
+                rxHistory[e.Name], txHistory[e.Name]);
         }
     }
 

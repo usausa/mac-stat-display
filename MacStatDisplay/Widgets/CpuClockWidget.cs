@@ -19,17 +19,15 @@ internal sealed class CpuClockWidget : IWidget
         DrawHelper.DrawPanel(canvas, rect);
         DrawHelper.DrawTitle(canvas, rect, "CPU Clock");
 
-        var mhz = monitor.CpuFrequencyAllHz / 1_000_000.0;
-        var pMhz = monitor.CpuFrequencyPerformanceHz / 1_000_000.0;
-        var eMhz = monitor.CpuFrequencyEfficiencyHz / 1_000_000.0;
-
         // Main value
-        DrawHelper.DrawValue(canvas, $"{mhz:0} MHz", rect.Right - Layout.PaddingX, rect.Bottom - Layout.PaddingY, Colors.CpuClockAccent);
+        DrawHelper.DrawValue(canvas, FormatMegahertz(monitor.CpuFrequencyAllHz, " MHz"), rect.Right - Layout.PaddingX, rect.Bottom - Layout.PaddingY, Colors.CpuClockAccent);
 
         // E-Core / P-Core
         var leftX = rect.Left + Layout.PaddingX;
         var y = rect.Bottom - Layout.PaddingY;
-        DrawHelper.DrawStackedValue(canvas, "E-Core", $"{eMhz:0}", leftX, y, Colors.CpuClockAccent);
-        DrawHelper.DrawStackedValue(canvas, "P-Core", $"{pMhz:0}", leftX + subValueColumnWidth, y, Colors.CpuClockAccent);
+        DrawHelper.DrawStackedValue(canvas, "E-Core", FormatMegahertz(monitor.CpuFrequencyEfficiencyHz), leftX, y, Colors.CpuClockAccent);
+        DrawHelper.DrawStackedValue(canvas, "P-Core", FormatMegahertz(monitor.CpuFrequencyPerformanceHz), leftX + subValueColumnWidth, y, Colors.CpuClockAccent);
     }
+
+    private static string FormatMegahertz(double? value, string unit = "") => value.HasValue ? $"{value.Value / 1_000_000.0:0}{unit}" : "-";
 }

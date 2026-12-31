@@ -165,6 +165,18 @@ internal static class DrawHelper
         canvas.DrawText(title, rect.Left + Layout.PaddingX, rect.Top + Layout.TitleOffsetY, SKTextAlign.Left, font, GetFillPaint(Colors.TextPrimary));
     }
 
+    public static void DrawRemainingCount(SKCanvas canvas, SKRect rect, int count)
+    {
+        if (count <= 0)
+        {
+            return;
+        }
+
+        var font = GetFont(FontSize.SubLabel);
+        var text = $"+{count}";
+        canvas.DrawText(text, rect.Right - Layout.PaddingX - font.MeasureText(text), rect.Top + Layout.TitleOffsetY, SKTextAlign.Left, font, GetFillPaint(Colors.TextSecondary));
+    }
+
     public static void DrawValue(SKCanvas canvas, string text, float rightX, float y, SKColor color)
     {
         var font = GetFont(FontSize.PrimaryValue, true);

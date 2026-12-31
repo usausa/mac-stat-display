@@ -1,5 +1,7 @@
 namespace MacStatDisplay;
 
+using MacStatDisplay.Display;
+
 internal static partial class Log
 {
     // Startup
@@ -17,6 +19,14 @@ internal static partial class Log
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Widget placement is out of grid range. type=[{type}], column=[{column}], row=[{row}], columnSpan=[{columnSpan}], rowSpan=[{rowSpan}]")]
     public static partial void WarnWidgetPlacementOutOfRange(this ILogger logger, string type, int column, int row, int columnSpan, int rowSpan);
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "Invalid setting. name=[{name}], value=[{value}]")]
+    public static partial void ErrorInvalidSetting(this ILogger logger, string name, int value);
+
+    // Display
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Display is not ready. status=[{status}]")]
+    public static partial void WarnDisplayNotReady(this ILogger logger, DisplayStatus status);
 
     // Error
 

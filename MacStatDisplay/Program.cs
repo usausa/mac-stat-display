@@ -35,7 +35,7 @@ builder.Services.AddSingleton<IDisplayDriver>(_ => DisplayDriverFactory.Create(d
 builder.Services.AddHostedService<Worker>();
 
 // Build
-var host = builder.Build();
+using var host = builder.Build();
 
 // Startup
 var log = host.Services.GetRequiredService<ILogger<Program>>();
@@ -43,4 +43,17 @@ log.InfoServiceStart();
 log.InfoServiceSettingsRuntime(RuntimeInformation.OSDescription, RuntimeInformation.FrameworkDescription, RuntimeInformation.RuntimeIdentifier);
 log.InfoServiceSettingsEnvironment(typeof(Program).Assembly.GetName().Version, Environment.CurrentDirectory);
 
+var invalidValues = displaySettings.EnumerateInvalidValues().ToArray();
+if (invalidValues.Length > 0)
+{
+    foreach (var (name, value) in invalidValues)
+    {
+        log.ErrorInvalidSetting(name, value);
+    }
+
+    return 1;
+}
+
 host.Run();
+
+return 0;

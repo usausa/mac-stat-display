@@ -27,8 +27,11 @@ internal sealed class FileSystemWidget : IWidget
         var contentBottom = rect.Bottom - Layout.PaddingY;
         var contentH = contentBottom - contentTop;
 
-        var entryH = contentH / Math.Max(entries.Count, 1);
-        for (var i = 0; i < entries.Count; i++)
+        var count = Math.Clamp((int)(contentH / Layout.BarEntryMinHeight), 1, entries.Count);
+        DrawHelper.DrawRemainingCount(canvas, rect, entries.Count - count);
+
+        var entryH = contentH / count;
+        for (var i = 0; i < count; i++)
         {
             var e = entries[i];
             var totalGb = e.TotalSize / (1024.0 * 1024.0 * 1024.0);

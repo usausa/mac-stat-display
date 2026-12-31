@@ -26,7 +26,7 @@ internal sealed class TrofeoVisionDisplayDriver(int quality) : IDisplayDriver
         frame?.Dispose();
     }
 
-    public bool Initialize()
+    public DisplayStatus Initialize()
     {
         screen?.Dispose();
         screen = null;
@@ -34,7 +34,7 @@ internal sealed class TrofeoVisionDisplayDriver(int quality) : IDisplayDriver
         var hidDevice = DeviceList.Local.GetHidDevices(UsbIds.VendorId, UsbIds.ProductId).FirstOrDefault();
         if (hidDevice is null)
         {
-            return false;
+            return DisplayStatus.DeviceNotFound;
         }
 
         screen = new ScreenDevice(hidDevice);
@@ -42,11 +42,11 @@ internal sealed class TrofeoVisionDisplayDriver(int quality) : IDisplayDriver
         {
             screen.Dispose();
             screen = null;
-            return false;
+            return DisplayStatus.HandshakeFailed;
         }
 
         quarterTurns = (int)info.GetRotateOption(ScreenOrientation.Landscape);
-        return true;
+        return DisplayStatus.Ready;
     }
 
     public void Draw(SKSurface surface)

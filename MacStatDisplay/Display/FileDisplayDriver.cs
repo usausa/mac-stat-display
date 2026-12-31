@@ -14,7 +14,7 @@ internal sealed class FileDisplayDriver(int quality) : IDisplayDriver
     {
     }
 
-    public bool Initialize() => true;
+    public DisplayStatus Initialize() => DisplayStatus.Ready;
 
     public void Draw(SKSurface surface)
     {

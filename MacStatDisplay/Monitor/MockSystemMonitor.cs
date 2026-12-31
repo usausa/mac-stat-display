@@ -12,7 +12,11 @@ internal sealed class MockSystemMonitor : ISystemMonitor
         : IFileSystemEntry;
 
     private sealed record MockNetworkIfEntry(string Name, string? DisplayName, double RxBytesPerSec, double TxBytesPerSec)
-        : INetworkIfEntry;
+        : INetworkIfEntry
+    {
+        public ulong RxBytes => (ulong)RxBytesPerSec;
+        public ulong TxBytes => (ulong)TxBytesPerSec;
+    }
 
     private sealed record MockFanEntry(int Index, double ActualRpm, double MinRpm, double MaxRpm)
         : IFanEntry;
@@ -44,9 +48,9 @@ internal sealed class MockSystemMonitor : ISystemMonitor
 
     // CPU Frequency
 
-    public double CpuFrequencyAllHz { get; private set; } = 3_200_000_000;
-    public double CpuFrequencyEfficiencyHz { get; private set; } = 2_400_000_000;
-    public double CpuFrequencyPerformanceHz { get; private set; } = 3_500_000_000;
+    public double? CpuFrequencyAllHz { get; private set; } = 3_200_000_000;
+    public double? CpuFrequencyEfficiencyHz { get; private set; } = 2_400_000_000;
+    public double? CpuFrequencyPerformanceHz { get; private set; } = 3_500_000_000;
 
     // Uptime
 
@@ -156,8 +160,8 @@ internal sealed class MockSystemMonitor : ISystemMonitor
         CpuUsageTotal = Vary(CpuUsageTotal, 5, 95);
         CpuUsageEfficiency = Vary(CpuUsageEfficiency, 5, 95);
         CpuUsagePerformance = Vary(CpuUsagePerformance, 5, 95);
-        CpuFrequencyEfficiencyHz = Vary(CpuFrequencyEfficiencyHz, 1_000_000_000, 2_600_000_000);
-        CpuFrequencyPerformanceHz = Vary(CpuFrequencyPerformanceHz, 1_000_000_000, 3_500_000_000);
+        CpuFrequencyEfficiencyHz = Vary(CpuFrequencyEfficiencyHz ?? 2_400_000_000, 1_000_000_000, 2_600_000_000);
+        CpuFrequencyPerformanceHz = Vary(CpuFrequencyPerformanceHz ?? 3_500_000_000, 1_000_000_000, 3_500_000_000);
         CpuFrequencyAllHz = (CpuFrequencyEfficiencyHz + CpuFrequencyPerformanceHz) / 2.0;
         CpuUserPercent = Vary(CpuUserPercent, 1, 80);
         CpuSystemPercent = Vary(CpuSystemPercent, 1, 30);

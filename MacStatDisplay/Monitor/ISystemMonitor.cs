@@ -21,6 +21,8 @@ internal interface INetworkIfEntry
 {
     string Name { get; }
     string? DisplayName { get; }
+    ulong RxBytes { get; }
+    ulong TxBytes { get; }
     double RxBytesPerSec { get; }
     double TxBytesPerSec { get; }
 }
@@ -45,9 +47,9 @@ internal interface ISystemMonitor : IDisposable
 
     // CPU Frequency
 
-    double CpuFrequencyAllHz { get; }
-    double CpuFrequencyEfficiencyHz { get; }
-    double CpuFrequencyPerformanceHz { get; }
+    double? CpuFrequencyAllHz { get; }
+    double? CpuFrequencyEfficiencyHz { get; }
+    double? CpuFrequencyPerformanceHz { get; }
 
     // Uptime
 

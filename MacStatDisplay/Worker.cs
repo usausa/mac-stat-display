@@ -12,6 +12,8 @@ internal sealed class Worker(ILogger<Worker> log, DisplaySettings settings, ISys
 {
     private record struct WidgetPlacement(IWidget Widget, SKRect Rect);
 
+    private DisplayStatus displayStatus;
+
     //--------------------------------------------------------------------------------
     // Core
     //--------------------------------------------------------------------------------
@@ -59,7 +61,14 @@ internal sealed class Worker(ILogger<Worker> log, DisplaySettings settings, ISys
 
     private async Task RunDisplayLoopAsync(SKSurface surface, int width, int height, WidgetPlacement[] placements, CancellationToken stoppingToken)
     {
-        if (!displayDriver.Initialize())
+        var status = displayDriver.Initialize();
+        if ((status != DisplayStatus.Ready) && (status != displayStatus))
+        {
+            log.WarnDisplayNotReady(status);
+        }
+
+        displayStatus = status;
+        if (status != DisplayStatus.Ready)
         {
             return;
         }

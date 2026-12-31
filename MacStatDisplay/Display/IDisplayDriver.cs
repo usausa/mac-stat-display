@@ -2,6 +2,13 @@ namespace MacStatDisplay.Display;
 
 using SkiaSharp;
 
+internal enum DisplayStatus
+{
+    Ready = 0,
+    DeviceNotFound,
+    HandshakeFailed
+}
+
 internal interface IDisplayDriver : IDisposable
 {
     int Width { get; }
@@ -10,7 +17,7 @@ internal interface IDisplayDriver : IDisposable
 
     int RefreshIntervalSeconds { get; }
 
-    bool Initialize();
+    DisplayStatus Initialize();
 
     void Draw(SKSurface surface);
 
