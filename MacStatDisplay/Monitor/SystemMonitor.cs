@@ -93,9 +93,9 @@ internal sealed class SystemMonitor : ISystemMonitor
         private readonly FanSensor sensor;
 
         public int Index => sensor.Index;
-        public double ActualRpm => sensor.ActualRpm;
-        public double MinRpm => sensor.MinRpm;
-        public double MaxRpm => sensor.MaxRpm;
+        public double? ActualRpm => sensor.ActualRpm;
+        public double? MinRpm => sensor.MinRpm;
+        public double? MaxRpm => sensor.MaxRpm;
 
         internal FanSensorEntry(FanSensor fanSensor)
         {
@@ -202,6 +202,8 @@ internal sealed class SystemMonitor : ISystemMonitor
 
     private DateTime lastUpdateTime;
 
+    private bool gpuUpdated;
+
     private bool disposed;
 
     //--------------------------------------------------------------------------------
@@ -266,9 +268,9 @@ internal sealed class SystemMonitor : ISystemMonitor
 
     // GPU
 
-    public ulong? GpuDeviceUtilization => gpuDevice?.DeviceUtilization;
-    public ulong? GpuRendererUtilization => gpuDevice?.RendererUtilization;
-    public ulong? GpuTilerUtilization => gpuDevice?.TilerUtilization;
+    public ulong? GpuDeviceUtilization => gpuUpdated ? gpuDevice?.DeviceUtilization : null;
+    public ulong? GpuRendererUtilization => gpuUpdated ? gpuDevice?.RendererUtilization : null;
+    public ulong? GpuTilerUtilization => gpuUpdated ? gpuDevice?.TilerUtilization : null;
     public double? GpuTemperature => sensorGpu?.Value;
 
     // Temperature
@@ -472,7 +474,7 @@ internal sealed class SystemMonitor : ISystemMonitor
         processSummary.Update();
         fileHandleStat.Update();
         fileSystemStat.Update();
-        gpuDevice?.Update();
+        gpuUpdated = gpuDevice?.Update() ?? false;
         var powerUpdated = powerStat.Update();
         smcMonitor.Update();
 

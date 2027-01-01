@@ -29,7 +29,7 @@ internal sealed class GpuUsageWidget : IWidget
 
         // Gauge
         DrawHelper.DrawRingGauge(canvas, cx, cy, radius, usage, Colors.GpuAccent);
-        DrawHelper.DrawCenterValue(canvas, $"{usage:0}%", cx, cy + (FontSize.GaugeValue * Layout.BaselineRatio), Colors.GpuAccent);
+        DrawHelper.DrawCenterValue(canvas, monitor.GpuDeviceUtilization.HasValue ? $"{usage:0}%" : "-", cx, cy + (FontSize.GaugeValue * Layout.BaselineRatio), Colors.GpuAccent);
 
         // Temperature
         if (monitor.GpuTemperature.HasValue)

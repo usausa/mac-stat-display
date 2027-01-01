@@ -30,9 +30,9 @@ internal interface INetworkIfEntry
 internal interface IFanEntry
 {
     int Index { get; }
-    double ActualRpm { get; }
-    double MinRpm { get; }
-    double MaxRpm { get; }
+    double? ActualRpm { get; }
+    double? MinRpm { get; }
+    double? MaxRpm { get; }
 }
 
 internal interface ISystemMonitor : IDisposable

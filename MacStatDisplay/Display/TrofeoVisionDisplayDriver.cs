@@ -56,14 +56,22 @@ internal sealed class TrofeoVisionDisplayDriver(int quality) : IDisplayDriver
         frame?.Dispose();
 
         frame = data;
-        screen!.DrawJpeg(frame.AsSpan());
+        Send(frame);
     }
 
     public void Refresh()
     {
         if (frame is not null)
         {
-            screen!.DrawJpeg(frame.AsSpan());
+            Send(frame);
+        }
+    }
+
+    private void Send(SKData data)
+    {
+        if (!screen!.DrawJpeg(data.AsSpan()))
+        {
+            throw new IOException("Display failed.");
         }
     }
 

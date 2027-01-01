@@ -21,8 +21,8 @@ internal sealed class FanWidget : IWidget
         // Fan speed
         if (fan is not null)
         {
-            var speedPercent = fan.MaxRpm > 0 ? fan.ActualRpm / fan.MaxRpm * 100.0 : 0.0;
-            DrawHelper.DrawValue(canvas, $"{speedPercent:0}%", rect.Right - Layout.PaddingX, rect.Bottom - Layout.PaddingY, Colors.FanAccent);
+            var speedPercent = fan.MaxRpm > 0 ? fan.ActualRpm / fan.MaxRpm * 100.0 : null;
+            DrawHelper.DrawValue(canvas, speedPercent.HasValue ? $"{speedPercent.Value:0}%" : "-", rect.Right - Layout.PaddingX, rect.Bottom - Layout.PaddingY, Colors.FanAccent);
         }
 
         // RPM
@@ -30,7 +30,7 @@ internal sealed class FanWidget : IWidget
         {
             var leftX = rect.Left + Layout.PaddingX;
             var mainBottom = rect.Bottom - Layout.PaddingY;
-            DrawHelper.DrawStackedValue(canvas, "Speed", $"{fan.ActualRpm:0} rpm", leftX, mainBottom, Colors.FanAccent);
+            DrawHelper.DrawStackedValue(canvas, "Speed", fan.ActualRpm.HasValue ? $"{fan.ActualRpm.Value:0} rpm" : "-", leftX, mainBottom, Colors.FanAccent);
         }
     }
 }

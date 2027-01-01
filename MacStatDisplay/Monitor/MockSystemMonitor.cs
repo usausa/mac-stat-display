@@ -18,7 +18,7 @@ internal sealed class MockSystemMonitor : ISystemMonitor
         public ulong TxBytes => (ulong)TxBytesPerSec;
     }
 
-    private sealed record MockFanEntry(int Index, double ActualRpm, double MinRpm, double MaxRpm)
+    private sealed record MockFanEntry(int Index, double? ActualRpm, double? MinRpm, double? MaxRpm)
         : IFanEntry;
 
     // Filed
